@@ -1,6 +1,6 @@
 --- a/setup.py
 +++ b/setup.py
-@@ -406,7 +406,7 @@
+@@ -423,7 +423,7 @@
          location = f'https://mupdf.com/downloads/archive/mupdf-{version_mupdf}-source.tar.gz'
          #location = 'git:--branch master https://github.com/ArtifexSoftware/mupdf.git'
      
@@ -9,7 +9,7 @@
          # Use system mupdf.
          return None, location
      
-@@ -549,7 +549,11 @@
+@@ -570,7 +570,11 @@
  
          # Build MuPDF shared libraries.
          #
@@ -21,20 +21,4 @@
 +        elif pipcl.windows():
              mupdf_build_dir = build_mupdf_windows(
                      mupdf_local,
-                     build_type,
-@@ -1287,9 +1291,13 @@
-             compiler_extra += ' -Wno-deprecated-declarations'
-         if mupdf_lib:
-             libpaths = (mupdf_lib,)
-+            libraries = libpaths
-         else:
--            libpaths = None
--        libraries = libpaths
-+            # Use system MuPDF, as documented for PYMUPDF_MUPDF_LIB.
-+            libpaths = os.environ.get('PYMUPDF_MUPDF_LIB')
-+            if libpaths:
-+                libpaths = libpaths.split(':')
-+            libraries = None
-     
-     if mupdf_include:
-         includes = mupdf_include
+                     build_type_mupdf,
