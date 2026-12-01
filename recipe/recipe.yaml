@@ -12,9 +12,12 @@ source:
   sha256: 5f7410bf169916c1e8ddeab7b0ec4781d1ee7ed0b67ca1d420b7936802f1cfd5
   patches:
     - system-mupdf.patch
+    # Register the core build as `pymupdf` rather than `pymupdf-lite`, so
+    # downstream `Requires-Dist: pymupdf` passes pip check. See #64.
+    - package-name.patch
 
 build:
-  number: 0
+  number: 1
   script:
     env:
       # The limited API is not supported with free-threaded Python (PEP 803),
@@ -65,6 +68,11 @@ tests:
         - fitz
         - pymupdf
       pip_check: true
+  - requirements:
+      run:
+        - python
+    script:
+      - python -c "import importlib.metadata as m; assert m.version('pymupdf') == '${{ version }}'"
 
 about:
   summary: A high performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents.
