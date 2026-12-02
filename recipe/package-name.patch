@@ -1,0 +1,13 @@
+--- a/setup.py
++++ b/setup.py
+@@ -305,7 +305,9 @@
+ elif PYMUPDF_SETUP_PATH_LAYOUT:
+     assert 0, f'Use of PYMUPDF_SETUP_PATH_LAYOUT without PYMUPDF_SETUP_PATH_4LLM is not supported.'
+ else:
+-    g_package_name = 'pymupdf-lite'
++    # conda-forge: the core build is shipped as the `pymupdf` conda package,
++    # so register it under that distribution name for downstream pip check.
++    g_package_name = 'pymupdf'
+ 
+ 
+ def mupdf_win32_infix():
