@@ -1,6 +1,6 @@
 context:
   name: pymupdf
-  version: "2.2"
+  version: "2.3"
   mupdf_version: "1.28.6"
 
 package:
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/pymupdf/PyMuPDF/archive/${{ version }}.tar.gz
-  sha256: 5f7410bf169916c1e8ddeab7b0ec4781d1ee7ed0b67ca1d420b7936802f1cfd5
+  sha256: 80648de9aa1d7bc74ab53934a35ed1f2977a2d9d9f5f8378dd3156e776308c05
   patches:
     - system-mupdf.patch
     # Register the core build as `pymupdf` rather than `pymupdf-lite`, so
@@ -17,7 +17,7 @@ source:
     - package-name.patch
 
 build:
-  number: 1
+  number: 0
   script:
     env:
       # The limited API is not supported with free-threaded Python (PEP 803),
